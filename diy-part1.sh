@@ -16,5 +16,5 @@
 # Add a feed source
 # Add a feed source
 echo 'src-git helloworld https://github.com/fw876/helloworld' >>feeds.conf.default
-echo 'src-git luci-app-adguardhome https://github.com/JaneCCP/luci-app-adguardhome' >>feeds.conf.default
+echo 'src-git luci_app_adguardhome https://github.com/JaneCCP/luci-app-adguardhome' >>feeds.conf.default
 #echo 'src-git luci-app-adguardhome https://github.com/terrytyc/luci-app-adguardhome' >>feeds.conf.default
