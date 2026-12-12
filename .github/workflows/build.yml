@@ -141,7 +141,8 @@ jobs:
       id: package
       run: |
         cd openwrt
-        for CONFIG in an7581.config an7583.config; do
+        #for CONFIG in an7581.config an7583.config; do
+        for CONFIG in an7581.config; do
           $GITHUB_WORKSPACE/.github/scripts/load-config.sh $CONFIG
           make download -j$(nproc)
         done
