@@ -1,26 +1,25 @@
 #!/bin/bash
-#加入集客AC包源码和config选项，默认不选择编译。
+# 加入集客AC包源码
 git clone --depth=1 https://github.com/lyin888/openwrt-gecoosac package/openwrt-gecoosac
-echo "# CONFIG_PACKAGE_luci-app-gecoosac is not set" >> .config
 
-# 只编译 znxt_zn504xg-d，关闭其他 an7581 设备
-# ===== 需要编译的设备列表（一行一个，方便增删） =====
+# 👇 删除 video feed 防止 qt5 报错 👇
+sed -i '/src-git video/d' feeds.conf.default
+sed -i '/video/d' .config
+
+# ===== 需要编译的设备列表 =====
 DEVICES=(
   "znxt_zn504xg-d"
-  # "fiberhome_hg5382a"
-  # "nokia_xg-040g-md-ubi"
 )
-# 1. 先关闭所有 an7581 设备
-sed -i -E 's/^CONFIG_TARGET_DEVICE_airoha_an7581_DEVICE_.*=y/# & is not set/' .config
-# 2. 再打开数组里列出的设备
+# 暴力清理并强开设备
+sed -i '/CONFIG_TARGET_DEVICE_airoha_an7581_DEVICE_/d' .config
 for dev in "${DEVICES[@]}"; do
-  sed -i -E "s/^# CONFIG_TARGET_DEVICE_airoha_an7581_DEVICE_${dev} is not set$/CONFIG_TARGET_DEVICE_airoha_an7581_DEVICE_${dev}=y/" .config
+  echo "CONFIG_TARGET_DEVICE_airoha_an7581_DEVICE_${dev}=y" >> .config
 done
-# 3. 打印当前选中的设备，方便在日志里确认
-echo "=== 当前选中的 an7581 设备 ==="
+
+echo "=== 脚本中强开的设备（defconfig前） ==="
 grep '^CONFIG_TARGET_DEVICE_airoha_an7581_DEVICE_.*=y' .config || echo "无"
 
-# 4.去掉无 USB / WiFi 硬件不需要的包（保留 kmod-fs-ext4 和 luci-app-iptv）
+# 去掉无 USB / WiFi 硬件不需要的包
 REMOVE_PKGS="kmod-usb3
 kmod-usb-storage
 kmod-usb-storage-uas
@@ -36,8 +35,7 @@ for pkg in $REMOVE_PKGS; do
   sed -i -E "s/^(CONFIG_(PACKAGE|MODULE_DEFAULT|DEFAULT)_${pkg})=y/# \1 is not set/" .config
 done
 
-
-# 5.要添加的包列表（按需增删，一行一个）
+# 要添加的包列表
 ADD_PKGS="luci-app-iptv
 luci-i18n-iptv-zh-cn
 luci-app-adguardhome
@@ -51,13 +49,11 @@ luci-app-openclash
 luci-app-ssr-plus
 luci-app-ddns
 luci-app-ttyd
-luci-app-gecoosac"
+luci-app-gecoosac
+kcptun-client" # 补全了 ssr-plus 的依赖
 
 for pkg in $ADD_PKGS; do
-  # 先删掉可能存在的 is not set 行，避免冲突
   sed -i -E "/^# CONFIG_(PACKAGE|MODULE_DEFAULT|DEFAULT)_${pkg} is not set$/d" .config
-  # 如果已有 =y 或 =m 的行，先删掉，统一重新追加
   sed -i -E "/^CONFIG_(PACKAGE|MODULE_DEFAULT|DEFAULT)_${pkg}=[ym]$/d" .config
-  # 追加为 =y
   echo "CONFIG_PACKAGE_${pkg}=y" >> .config
 done
