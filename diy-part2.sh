@@ -1,9 +1,22 @@
 #!/bin/bash
 # 只编译 znxt_zn504xg-d，关闭其他 an7581 设备
+# ===== 需要编译的设备列表（一行一个，方便增删） =====
+DEVICES=(
+  "znxt_zn504xg-d"
+  # "fiberhome_hg5382a"
+  # "nokia_xg-040g-md-ubi"
+)
+# 1. 先关闭所有 an7581 设备
 sed -i -E 's/^CONFIG_TARGET_DEVICE_airoha_an7581_DEVICE_.*=y/# & is not set/' .config
-sed -i -E 's/^# CONFIG_TARGET_DEVICE_airoha_an7581_DEVICE_znxt_zn504xg-d is not set$/CONFIG_TARGET_DEVICE_airoha_an7581_DEVICE_znxt_zn504xg-d=y/' .config
+# 2. 再打开数组里列出的设备
+for dev in "${DEVICES[@]}"; do
+  sed -i -E "s/^# CONFIG_TARGET_DEVICE_airoha_an7581_DEVICE_${dev} is not set$/CONFIG_TARGET_DEVICE_airoha_an7581_DEVICE_${dev}=y/" .config
+done
+# 3. 打印当前选中的设备，方便在日志里确认
+echo "=== 当前选中的 an7581 设备 ==="
+grep '^CONFIG_TARGET_DEVICE_airoha_an7581_DEVICE_.*=y' .config || echo "无"
 
-# 去掉无 USB / WiFi 硬件不需要的包（保留 kmod-fs-ext4 和 luci-app-iptv）
+# 4.去掉无 USB / WiFi 硬件不需要的包（保留 kmod-fs-ext4 和 luci-app-iptv）
 REMOVE_PKGS="kmod-usb3
 kmod-usb-storage
 kmod-usb-storage-uas
@@ -20,7 +33,7 @@ for pkg in $REMOVE_PKGS; do
 done
 
 
-# 要添加的包列表（按需增删，一行一个）
+# 5.要添加的包列表（按需增删，一行一个）
 ADD_PKGS="luci-app-iptv
 luci-i18n-iptv-zh-cn
 luci-app-adguardhome
