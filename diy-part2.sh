@@ -2,9 +2,9 @@
 # 加入集客AC包源码
 git clone --depth=1 https://github.com/lyin888/openwrt-gecoosac package/openwrt-gecoosac
 
-# 👇 删除 video feed 防止 qt5 报错 👇
-sed -i '/src-git video/d' feeds.conf.default
-sed -i '/video/d' .config
+# 物理删除 video 目录，彻底断绝 Qt5 报错的可能
+rm -rf feeds/video
+rm -rf package/feeds/video
 
 # ===== 需要编译的设备列表 =====
 DEVICES=(
