@@ -1,4 +1,8 @@
 #!/bin/bash
+#加入集客AC包源码和config选项，默认不选择编译。
+git clone --depth=1 https://github.com/lyin888/openwrt-gecoosac package/openwrt-gecoosac
+echo "# CONFIG_PACKAGE_luci-app-gecoosac is not set" >> .config
+
 # 只编译 znxt_zn504xg-d，关闭其他 an7581 设备
 # ===== 需要编译的设备列表（一行一个，方便增删） =====
 DEVICES=(
