@@ -1,4 +1,8 @@
 #!/bin/bash
+# 只编译 znxt_zn504xg-d，关闭其他 an7581 设备
+sed -i -E 's/^CONFIG_TARGET_DEVICE_airoha_an7581_DEVICE_.*=y/# & is not set/' .config
+sed -i -E 's/^# CONFIG_TARGET_DEVICE_airoha_an7581_DEVICE_znxt_zn504xg-d is not set$/CONFIG_TARGET_DEVICE_airoha_an7581_DEVICE_znxt_zn504xg-d=y/' .config
+
 # 去掉无 USB / WiFi 硬件不需要的包（保留 kmod-fs-ext4 和 luci-app-iptv）
 REMOVE_PKGS="kmod-usb3
 kmod-usb-storage
