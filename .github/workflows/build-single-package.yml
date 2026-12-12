@@ -1,0 +1,96 @@
+name: Build Single Package
+
+on:
+  workflow_dispatch:
+
+env:
+  REPO_URL: https://github.com/pbs05/ponwrt
+  REPO_BRANCH: master
+  FEEDS_CONF: feeds.conf.default
+  DIY_P1_SH: diy-part1.sh
+  DIY_P2_SH: diy-part2.sh
+  TZ: Asia/Shanghai
+
+jobs:
+  build-package:
+    runs-on: ubuntu-22.04
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+
+    - name: Initialization environment
+      env:
+        DEBIAN_FRONTEND: noninteractive
+      run: |
+        sudo rm -f /var/lib/man-db/auto-update
+        sudo rm -rf /etc/apt/sources.list.d/*
+        sudo -E apt-get -qq update
+        sudo -E apt-get -qq install ack antlr3 asciidoc autoconf automake autopoint binutils bison build-essential bzip2 ccache cmake cpio curl device-tree-compiler fastjar flex gawk gettext gcc-multilib g++-multilib git gperf haveged help2man intltool libc6-dev-i386 libelf-dev libfuse-dev libglib2.0-dev libgmp3-dev libltdl-dev libmpc-dev libmpfr-dev libncurses5-dev libncursesw5-dev libpython3-dev libreadline-dev libssl-dev libtool lrzsz mkisofs msmtp ninja-build p7zip p7zip-full patch pkgconf python2.7 python3 python3-pyelftools python3-setuptools qemu-utils rsync scons squashfs-tools subversion swig texinfo uglifyjs upx-ucl unzip vim wget xmlto xxd zlib1g-dev zstd
+        sudo -E apt-get -qq clean
+        sudo timedatectl set-timezone "$TZ"
+        sudo mkdir -p /workdir
+        sudo chown $USER:$GROUPS /workdir
+
+    - name: Clone source code
+      working-directory: /workdir
+      run: |
+        git clone --filter=blob:none $REPO_URL -b $REPO_BRANCH openwrt
+        find openwrt/tools openwrt/toolchain -exec touch -h -d @1600000000 {} +
+        ln -sf /workdir/openwrt $GITHUB_WORKSPACE/openwrt
+
+    - name: Load custom feeds
+      run: |
+        [ -e $FEEDS_CONF ] && mv $FEEDS_CONF openwrt/feeds.conf.default
+        [ -e files ] && mv files openwrt/files
+        chmod +x $DIY_P1_SH
+        cd openwrt
+        $GITHUB_WORKSPACE/$DIY_P1_SH
+
+    - name: Update and install feeds
+      run: |
+        cd openwrt
+        ./scripts/feeds update -a
+        ./scripts/feeds install -a
+
+    - name: Load config and prepare
+      run: |
+        cd openwrt
+        cp "$GITHUB_WORKSPACE/an7581.config" .config
+        chmod +x "$GITHUB_WORKSPACE/$DIY_P2_SH"
+        "$GITHUB_WORKSPACE/$DIY_P2_SH"
+        make defconfig
+        # 检查清单里每个包是否都在 .config 中选中
+        while IFS= read -r pkg; do
+          [ -z "$pkg" ] && continue
+          case "$pkg" in \#*) continue;; esac
+          grep -q "CONFIG_PACKAGE_${pkg}=[ym]" .config || { echo "错误：${pkg} 未在 .config 中选中"; exit 1; }
+        done < "$GITHUB_WORKSPACE/packages.txt"
+
+    - name: Compile tools and toolchain
+      run: |
+        cd openwrt
+        make -j$(nproc) tools/install toolchain/install || make -j1 V=s tools/install toolchain/install
+
+    - name: Compile packages from list
+      id: compile
+      run: |
+        cd openwrt
+        mkdir -p /tmp/pkgs
+        while IFS= read -r pkg; do
+          [ -z "$pkg" ] && continue
+          case "$pkg" in \#*) continue;; esac
+          echo "===== 编译 $pkg ====="
+          make package/feeds/luci/${pkg}/compile V=s || make package/${pkg}/compile V=s
+          find bin/packages -name "*${pkg}*" -exec cp {} /tmp/pkgs/ \;
+        done < "$GITHUB_WORKSPACE/packages.txt"
+        ls -lh /tmp/pkgs
+        echo "status=success" >> $GITHUB_OUTPUT
+
+    - name: Upload package artifacts
+      if: steps.compile.outputs.status == 'success'
+      uses: actions/upload-artifact@v7
+      with:
+        name: packages
+        path: /tmp/pkgs/*
+        retention-days: 3
+        if-no-files-found: error
