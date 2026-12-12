@@ -289,7 +289,11 @@ jobs:
       env:
         TOOLCHAIN_RESTORED: ${{ steps.toolchain-cache.outputs.cache-hit }}
       run: |
-        # 增加缓存
+        # 先关闭并删除可能存在的旧 swap 文件
+        sudo swapoff /swapfile || true
+        sudo rm -f /swapfile
+    
+        # 重新创建并激活
         sudo fallocate -l 4G /swapfile
         sudo chmod 600 /swapfile
         sudo mkswap /swapfile
