@@ -1,6 +1,6 @@
 #!/bin/bash
 # 加入集客AC包源码
-git clone --depth=1 https://github.com/lyin888/openwrt-gecoosac package/openwrt-gecoosac
+# git clone --depth=1 https://github.com/lyin888/openwrt-gecoosac package/openwrt-gecoosac
 
 # 物理删除 video 目录，彻底断绝 Qt5 报错的可能
 rm -rf feeds/video
