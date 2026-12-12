@@ -18,7 +18,18 @@ done
 
 # 要添加的包列表（按需增删，一行一个）
 ADD_PKGS="luci-app-iptv
-kmod-fs-ext4"
+luci-i18n-iptv-zh-cn
+luci-app-adguardhome
+luci-i18n-adguardhome-zh-cn
+luci-app-filemanager
+vlmcsd
+luci-app-vlmcsd
+luci-proto-wireguard
+wireguard-tools
+luci-app-openclash
+luci-app-ssr-plus
+luci-app-ddns
+luci-app-ttyd"
 
 for pkg in $ADD_PKGS; do
   # 先删掉可能存在的 is not set 行，避免冲突
