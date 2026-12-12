@@ -12,8 +12,9 @@
 
 # Uncomment a feed source
 #sed -i 's/^#\(.*helloworld\)/\1/' feeds.conf.default
+# 删除自带源里的 video 包，防止 Qt5 死循环报错
+sed -i '/src-git video/d' feeds.conf.default
 
-# Add a feed source
 # Add a feed source
 echo 'src-git helloworld https://github.com/fw876/helloworld' >>feeds.conf.default
 echo 'src-git adguardhome https://github.com/JaneCCP/luci-app-adguardhome' >>feeds.conf.default
