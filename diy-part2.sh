@@ -14,3 +14,17 @@ kmod-fs-vfat"
 for pkg in $PKGS; do
   sed -i -E "s/^(CONFIG_(PACKAGE|MODULE_DEFAULT|DEFAULT)_${pkg})=y/# \1 is not set/" .config
 done
+
+
+# 要添加的包列表（按需增删，一行一个）
+ADD_PKGS="luci-app-iptv
+kmod-fs-ext4"
+
+for pkg in $ADD_PKGS; do
+  # 先删掉可能存在的 is not set 行，避免冲突
+  sed -i -E "/^# CONFIG_(PACKAGE|MODULE_DEFAULT|DEFAULT)_${pkg} is not set$/d" .config
+  # 如果已有 =y 或 =m 的行，先删掉，统一重新追加
+  sed -i -E "/^CONFIG_(PACKAGE|MODULE_DEFAULT|DEFAULT)_${pkg}=[ym]$/d" .config
+  # 追加为 =y
+  echo "CONFIG_PACKAGE_${pkg}=y" >> .config
+done
