@@ -1,0 +1,7 @@
+#一行一个包名,手动触发 Build Single Package,workflow 
+#拉源码、装 feeds、加载 an7581.config、执行 diy-part2.sh、make defconfig。
+#检查 packages.txt 里每个包是否都在 .config 中被选中（没选中会直接报错，避免白跑）。
+#编工具链，然后逐行读取 packages.txt，对每个包执行 make package/.../compile。
+#把所有编出来的 .ipk/.apk 收集到 /tmp/pkgs，统一上传为 packages artifact（保留 3 天）。
+
+luci-app-adguardhome
