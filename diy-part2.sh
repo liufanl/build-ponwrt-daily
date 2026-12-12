@@ -29,7 +29,8 @@ wireguard-tools
 luci-app-openclash
 luci-app-ssr-plus
 luci-app-ddns
-luci-app-ttyd"
+luci-app-ttyd
+luci-app-gecoosac"
 
 for pkg in $ADD_PKGS; do
   # 先删掉可能存在的 is not set 行，避免冲突
