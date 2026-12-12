@@ -13,8 +13,8 @@
 name: RELEASE Builder
 
 on:
-  schedule:
-    - cron: '15 17 * * *'  # UTC 17:15 = 北京时间 01:15
+#  schedule:
+#    - cron: '15 17 * * *'  # UTC 17:15 = 北京时间 01:15
   workflow_dispatch:
     inputs:
       Cache:
