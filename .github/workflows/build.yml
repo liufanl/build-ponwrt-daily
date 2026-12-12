@@ -289,6 +289,13 @@ jobs:
       env:
         TOOLCHAIN_RESTORED: ${{ steps.toolchain-cache.outputs.cache-hit }}
       run: |
+        # 增加缓存
+        sudo fallocate -l 4G /swapfile
+        sudo chmod 600 /swapfile
+        sudo mkswap /swapfile
+        sudo swapon /swapfile
+        #以上增加缓存
+        
         cd openwrt
         # 恢复的文件统一刷新为当前时间，避免比本次新生成的 .config 等文件旧而触发重新编译
         if [ "$TOOLCHAIN_RESTORED" = true ]; then
