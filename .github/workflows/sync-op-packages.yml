@@ -21,6 +21,7 @@ jobs:
           # 包名一行一个，用""引起来
           PACKAGES=(
             "luci-app-passwall2"
+            "luci-app-bandix"
           )
 
           # 2. 使用 --sparse 模式克隆，只拿目录树，不下载全量文件，速度极快
