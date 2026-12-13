@@ -43,8 +43,8 @@ vlmcsd
 luci-app-vlmcsd
 luci-proto-wireguard
 wireguard-tools
-#luci-app-ssr-plus
-#kcptun-client
+luci-app-ssr-plus
+kcptun-client
 luci-app-openclash
 luci-app-ddns
 luci-app-ttyd
