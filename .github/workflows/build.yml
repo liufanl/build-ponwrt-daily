@@ -292,13 +292,12 @@ jobs:
         # 先关闭并删除可能存在的旧 swap 文件
         sudo swapoff /swapfile || true
         sudo rm -f /swapfile
-    
         # 重新创建并激活
         sudo fallocate -l 4G /swapfile
         sudo chmod 600 /swapfile
         sudo mkswap /swapfile
-        sudo swapon /swapfile
-        #以上增加缓存
+        sudo swapon /swapfile || true
+        #以上增加swap
         
         cd openwrt
         # 恢复的文件统一刷新为当前时间，避免比本次新生成的 .config 等文件旧而触发重新编译
