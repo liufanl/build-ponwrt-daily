@@ -18,5 +18,5 @@ sed -i '/src-git video/d' feeds.conf.default
 # Add a feed source
 echo 'src-git helloworld https://github.com/fw876/helloworld' >>feeds.conf.default
 echo 'src-git adguardhome https://github.com/JaneCCP/luci-app-adguardhome' >>feeds.conf.default
-echo 'src-git gecoosac https://github.com/zfgeng/openwrt-gecoosac.git' >>feeds.conf.default
+echo 'src-git gecoosac https://github.com/laipeng668/luci-app-gecoosac' >>feeds.conf.default
 #echo 'src-git luci-app-adguardhome https://github.com/terrytyc/luci-app-adguardhome' >>feeds.conf.default
