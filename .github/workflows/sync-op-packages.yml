@@ -2,7 +2,7 @@ name: Sync Packages from kiddin9
 
 on:
   schedule:
-    - cron: '0 3 * * *' # 每天 UTC 3:00 (北京时间 11:00) 自动运行
+  #  - cron: '0 3 * * *' # 每天 UTC 3:00 (北京时间 11:00) 自动运行
   workflow_dispatch:      # 允许你手动点击按钮触发
 
 jobs:
