@@ -1,6 +1,4 @@
 #!/bin/bash
-# 加入集客AC包源码
-# git clone --depth=1 https://github.com/lyin888/openwrt-gecoosac package/openwrt-gecoosac
 
 # 物理删除 video 目录，彻底断绝 Qt5 报错的可能
 rm -rf feeds/video
@@ -45,12 +43,13 @@ vlmcsd
 luci-app-vlmcsd
 luci-proto-wireguard
 wireguard-tools
+#luci-app-ssr-plus
+#kcptun-client
 luci-app-openclash
-luci-app-ssr-plus
 luci-app-ddns
 luci-app-ttyd
 luci-app-gecoosac
-kcptun-client" # 补全了 ssr-plus 的依赖
+" # 补全了 ssr-plus 的依赖
 
 for pkg in $ADD_PKGS; do
   sed -i -E "/^# CONFIG_(PACKAGE|MODULE_DEFAULT|DEFAULT)_${pkg} is not set$/d" .config
