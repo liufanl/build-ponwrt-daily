@@ -1,0 +1,57 @@
+name: Sync Packages from kiddin9
+
+on:
+  schedule:
+    - cron: '0 3 * * *' # 每天 UTC 3:00 (北京时间 11:00) 自动运行
+  workflow_dispatch:      # 允许你手动点击按钮触发
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout your repo
+        uses: actions/checkout@v7
+
+      - name: Sparse Clone and Copy Packages
+        run: |
+          # 1. 定义你需要的包目录（一行一个）
+          # 注意：这里的名字必须和 kiddin9 仓库里的文件夹名完全一致
+          # 包名一行一个，用""引起来
+          PACKAGES=(
+            "luci-app-passwall2"
+          )
+
+          # 2. 使用 --sparse 模式克隆，只拿目录树，不下载全量文件，速度极快
+          git clone --depth=1 --filter=blob:none --sparse https://github.com/kiddin9/op-packages.git /tmp/op-packages
+          cd /tmp/op-packages
+
+          # 3. 设置稀疏检出，只下载 PACKAGES 列表里的目录
+          git sparse-checkout set "${PACKAGES[@]}"
+
+          # 4. 将拉取到的源码复制到你的 files 目录下
+          mkdir -p "$GITHUB_WORKSPACE/files/package"
+          for pkg in "${PACKAGES[@]}"; do
+            if [ -d "$pkg" ]; then
+              rm -rf "$GITHUB_WORKSPACE/files/package/$pkg" # 先删旧的，防止残留
+              cp -r "$pkg" "$GITHUB_WORKSPACE/files/package/"
+              echo "✅ 已同步: $pkg"
+            else
+              echo "⚠️ 警告: 在仓库中未找到 $pkg，请检查名称"
+            fi
+          done
+
+      - name: Commit and Push
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add files/package/
+          # 检查是否有文件变动，有变动才提交
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: 自动同步 kiddin9 软件包源码"
+            git push
+          else
+            echo "上游代码无变化，跳过提交"
+          fi
