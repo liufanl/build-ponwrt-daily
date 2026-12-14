@@ -16,7 +16,9 @@
 sed -i '/src-git video/d' feeds.conf.default
 
 # Add a feed source
+# 把下面的源放到最前面，可以覆盖默认源的包
+sed -i '1i src-git usefull_adguardhome https://github.com/JaneCCP/luci-app-adguardhome' feeds.conf.default
+# 把下面的源放到最后面
 echo 'src-git helloworld https://github.com/fw876/helloworld' >>feeds.conf.default
-echo 'src-git usefull_adguardhome https://github.com/JaneCCP/luci-app-adguardhome' >>feeds.conf.default
 echo 'src-git gecoosac https://github.com/laipeng668/luci-app-gecoosac' >>feeds.conf.default
 #echo 'src-git luci-app-adguardhome https://github.com/terrytyc/luci-app-adguardhome' >>feeds.conf.default
