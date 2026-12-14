@@ -41,6 +41,7 @@ jobs:
           echo "No changes"
           exit 0
         fi
-
+        
+        git update-index --chmod=+x package/luci-app-adguardhome/root/etc/init.d/AdGuardHome
         git commit -m "sync: luci-app-adguardhome $(date -u +%Y-%m-%d)"
         git push
