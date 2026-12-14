@@ -67,7 +67,7 @@ jobs:
         COMMIT=$(git ls-remote "$REPO_URL" "refs/heads/$REPO_BRANCH" | cut -f1)
         [ -n "$COMMIT" ] || { echo "failed to resolve $REPO_URL $REPO_BRANCH"; exit 1; }
         # 本仓库中影响固件内容的文件最后一次修改的 commit，改配置后即使上游没更新也重新发布
-        CONFIG_COMMIT=$(git log -1 --format=%H -- '*.config' diy-part1.sh diy-part2.sh feeds.conf.default files)
+        CONFIG_COMMIT=$(git log -1 --format=%H -- '*.config' diy-part1.sh diy-part2.sh feeds.conf.default files package)
         LAST_TAG=$(gh release list --limit 200 --json tagName,name,isDraft,createdAt \
           --jq '[.[] | select(.isDraft | not) | select(.name | startswith("RELEASE-"))] | sort_by(.createdAt) | last | .tagName // empty')
         if [ -n "$LAST_TAG" ]; then
