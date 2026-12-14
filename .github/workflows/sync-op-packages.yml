@@ -1,8 +1,8 @@
 name: Sync Packages from kiddin9
 
 on:
-  #schedule:
-  #  - cron: '0 3 * * *' # 每天 UTC 3:00 (北京时间 11:00) 自动运行
+  schedule:
+    - cron: '0 3 * * *' # 每天 UTC 3:00 (北京时间 11:00) 自动运行
   workflow_dispatch:      # 允许你手动点击按钮触发
 
 jobs:
@@ -20,7 +20,7 @@ jobs:
           # 注意：这里的名字必须和 kiddin9 仓库里的文件夹名完全一致
           # 包名一行一个，用""引起来
           PACKAGES=(
-            "luci-app-passwall2"
+            "openwrt-bandix"
             "luci-app-bandix"
           )
 
