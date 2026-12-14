@@ -32,11 +32,11 @@ jobs:
           git sparse-checkout set "${PACKAGES[@]}"
 
           # 4. 将拉取到的源码复制到你的 files 目录下
-          mkdir -p "$GITHUB_WORKSPACE/files/package"
+          mkdir -p "$GITHUB_WORKSPACE/package"
           for pkg in "${PACKAGES[@]}"; do
             if [ -d "$pkg" ]; then
-              rm -rf "$GITHUB_WORKSPACE/files/package/$pkg" # 先删旧的，防止残留
-              cp -r "$pkg" "$GITHUB_WORKSPACE/files/package/"
+              rm -rf "$GITHUB_WORKSPACE/package/$pkg" # 先删旧的，防止残留
+              cp -r "$pkg" "$GITHUB_WORKSPACE/package/"
               echo "✅ 已同步: $pkg"
             else
               echo "⚠️ 警告: 在仓库中未找到 $pkg，请检查名称"
@@ -48,7 +48,7 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add files/package/
+          git add package/
           # 检查是否有文件变动，有变动才提交
           if ! git diff --cached --quiet; then
             git commit -m "chore: 自动同步 kiddin9 软件包源码"
