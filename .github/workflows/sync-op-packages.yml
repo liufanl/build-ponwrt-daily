@@ -51,7 +51,7 @@ jobs:
           git add package/
           # 检查是否有文件变动，有变动才提交
           if ! git diff --cached --quiet; then
-            git commit -m "chore: 自动同步 kiddin9 软件包源码"
+            git commit -m "sync: 自动同步于 kiddin9 的软件包源码"
             git push
           else
             echo "上游代码无变化，跳过提交"
