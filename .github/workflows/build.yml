@@ -109,11 +109,6 @@ jobs:
     - name: Install feeds
       run: cd openwrt && ./scripts/feeds install -a
 
-    - name: Fix AdGuardHome init script permission #修正adguardhome initd.文件的权限
-      run: |
-        find openwrt/feeds -path '*/luci-app-adguardhome/root/etc/init.d/AdGuardHome' -exec chmod 0755 {} \;
-        find openwrt/package -path '*/luci-app-adguardhome/root/etc/init.d/AdGuardHome' -exec chmod 0755 {} \;
-
     # feeds 跟随各自分支最新版本，每个 job 单独拉取可能不一致，统一打包传下去
     - name: Pack source code
       working-directory: /workdir
