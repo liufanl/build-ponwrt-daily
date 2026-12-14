@@ -98,7 +98,7 @@ jobs:
       run: |
         [ -e $FEEDS_CONF ] && mv $FEEDS_CONF openwrt/feeds.conf.default
         [ -e files ] && mv files openwrt/files
-        [ -e package ] && mv package openwrt/package
+        [ -d package ] && cp -r package/* openwrt/package/
         chmod +x $DIY_P1_SH
         cd openwrt
         $GITHUB_WORKSPACE/$DIY_P1_SH
