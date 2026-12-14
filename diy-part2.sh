@@ -37,7 +37,8 @@ for pkg in $REMOVE_PKGS; do
 done
 
 # 要添加的包列表，可以自行增加，每行一个包名。每行可以用#号注释掉，后面会将#开头行去掉。
-ADD_PKGS="luci-app-iptv
+ADD_PKGS="kmod-bonding
+luci-app-iptv
 luci-i18n-iptv-zh-cn
 luci-app-adguardhome
 luci-i18n-adguardhome-zh-cn
