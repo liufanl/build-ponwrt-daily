@@ -48,8 +48,8 @@ luci-app-vlmcsd
 luci-proto-wireguard
 wireguard-tools
 luci-app-ssr-plus
-kcptun-client
-ShadowSocks-Rust
+#kcptun-client
+#ShadowSocks-Rust
 #luci-app-openclash
 luci-app-ddns
 luci-app-ttyd
