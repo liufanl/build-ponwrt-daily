@@ -106,10 +106,7 @@ jobs:
       run: cd openwrt && ./scripts/feeds update -a
 
     - name: Install feeds
-      run: |
-        cd openwrt
-        ./scripts/feeds install -a -f
-        ./scripts/feeds install -p usefull_adguardhome -f luci-app-adguardhome
+      run: cd openwrt && ./scripts/feeds install -a
 
     - name: Fix AdGuardHome init script permission #修正adguardhome initd.文件的权限
       run: |
