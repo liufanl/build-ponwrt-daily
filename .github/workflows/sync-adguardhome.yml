@@ -28,6 +28,7 @@ jobs:
         rm -rf "$DEST"
         mkdir -p "$DEST"
         cp -r /tmp/adguardhome/. "$DEST"/
+        chmod 0755 "$DEST/root/etc/init.d/AdGuardHome"
 
         test -f "$DEST/Makefile" || { echo "Makefile missing"; exit 1; }
 
