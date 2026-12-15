@@ -108,7 +108,17 @@ jobs:
 
     - name: Install feeds
       run: cd openwrt && ./scripts/feeds install -a
-
+      
+    - name: Patch rust to disable CI LLVM download
+      run: |
+        cd openwrt
+        RUST_MAKEFILE=$(find feeds -path '*/lang/rust/Makefile' | head -n1)
+        if [ -n "$RUST_MAKEFILE" ]; then
+          sed -i 's/--set=llvm\.download-ci-llvm=true/--set=llvm.download-ci-llvm=false/' "$RUST_MAKEFILE"
+          grep -n 'download-ci-llvm' "$RUST_MAKEFILE" || echo "no match found"
+          grep -q 'download-ci-llvm=false' "$RUST_MAKEFILE" && echo "Patched $RUST_MAKEFILE"
+        fi
+        
     # feeds 跟随各自分支最新版本，每个 job 单独拉取可能不一致，统一打包传下去
     - name: Pack source code
       working-directory: /workdir
