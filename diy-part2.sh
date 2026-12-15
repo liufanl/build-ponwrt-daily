@@ -38,6 +38,7 @@ done
 
 # 要添加的包列表，可以自行增加，每行一个包名。每行可以用#号注释掉，后面会将#开头行去掉。
 ADD_PKGS="kmod-bonding
+ss
 luci-app-iptv
 luci-i18n-iptv-zh-cn
 luci-app-adguardhome
@@ -48,6 +49,7 @@ luci-app-vlmcsd
 luci-proto-wireguard
 wireguard-tools
 luci-app-ssr-plus
+shadowsocks-rust-sslocal
 kcptun-client
 #luci-app-openclash
 luci-app-ddns
