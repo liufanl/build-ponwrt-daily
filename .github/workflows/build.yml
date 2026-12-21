@@ -98,6 +98,7 @@ jobs:
       run: |
         [ -e $FEEDS_CONF ] && mv $FEEDS_CONF openwrt/feeds.conf.default
         [ -e files ] && mv files openwrt/files
+        #将本仓库package下面的软件包拷贝到对应的编译目录下。
         [ -d package ] && cp -r package/* openwrt/package/
         chmod +x $DIY_P1_SH
         cd openwrt
