@@ -19,16 +19,16 @@ grep '^CONFIG_TARGET_DEVICE_airoha_an7581_DEVICE_.*=y' .config || echo "无"
 
 # 去掉无 USB / WiFi 硬件不需要的包，可以自行增加，每行一个包名。这是数组，每行可以用#号注释掉。
 REMOVE_PKGS=(
-  kmod-usb3
-  kmod-usb-storage
-  kmod-usb-storage-uas
-  kmod-usb-ledtrig-usbport
-  kmod-mt7915e
-  kmod-mt7916-firmware
-  wpad-openssl
-  znxt-zn515-mt7916-eeprom
-  kmod-fs-exfat
-  kmod-fs-vfat
+  "kmod-usb3"
+  "kmod-usb-storage"
+  "kmod-usb-storage-uas"
+  "kmod-usb-ledtrig-usbport"
+  "kmod-mt7915e"
+  "kmod-mt7916-firmware"
+  "wpad-openssl"
+  "znxt-zn515-mt7916-eeprom"
+  "kmod-fs-exfat"
+  "kmod-fs-vfat"
 )
 
 # 将要删除的包写入.config
@@ -38,24 +38,24 @@ done
 
 # 要添加的包列表，可以自行增加，每行一个包名。每行可以用#号注释掉，后面会将#开头行去掉。
 ADD_PKGS=(
-  kmod-bonding
-  ss
-  luci-app-iptv
-  luci-i18n-iptv-zh-cn
-  luci-app-adguardhome
-  luci-i18n-adguardhome-zh-cn
-  luci-app-filemanager
-  vlmcsd
-  luci-app-vlmcsd
-  luci-proto-wireguard
-  wireguard-tools
-  luci-app-ssr-plus
-  shadowsocks-rust-sslocal
-  kcptun-client
-  #luci-app-openclash
-  luci-app-ddns
-  luci-app-ttyd
-  luci-app-gecoosac
+  "kmod-bonding"
+  "ss"
+  "luci-app-iptv"
+  "luci-i18n-iptv-zh-cn"
+  "luci-app-adguardhome"
+  "luci-i18n-adguardhome-zh-cn"
+  "luci-app-filemanager"
+  "vlmcsd"
+  "luci-app-vlmcsd"
+  "luci-proto-wireguard"
+  "wireguard-tools"
+  "luci-app-ssr-plus"
+  "shadowsocks-rust-sslocal"
+  "kcptun-client"
+  # "luci-app-openclash"
+  "luci-app-ddns"
+  "luci-app-ttyd"
+  "luci-app-gecoosac"
 )
 #将要添加的包写入.config
 for pkg in "${ADD_PKGS[@]}"; do
